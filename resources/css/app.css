@@ -1,0 +1,432 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+:root {
+    --background: hsl(0, 0%, 100%);
+    --foreground: hsl(0, 0%, 3.9%);
+    --card: hsl(0, 0%, 100%);
+    --card-foreground: hsl(0, 0%, 3.9%);
+    --popover: hsl(0, 0%, 100%);
+    --popover-foreground: hsl(0, 0%, 3.9%);
+    --primary: hsl(0, 0%, 9%);
+    --primary-foreground: hsl(0, 0%, 98%);
+    --secondary: hsl(0, 0%, 96.1%);
+    --secondary-foreground: hsl(0, 0%, 9%);
+    --muted: hsl(0, 0%, 96.1%);
+    --muted-foreground: hsl(0, 0%, 45.1%);
+    --accent: hsl(0, 0%, 96.1%);
+    --accent-foreground: hsl(0, 0%, 9%);
+    --destructive: hsl(0, 84.2%, 60.2%);
+    --destructive-foreground: hsl(0, 0%, 98%);
+    --border: hsl(0, 0%, 92.8%);
+    --input: hsl(0, 0%, 89.8%);
+    --ring: hsl(0, 0%, 3.9%);
+    --chart-1: hsl(12, 76%, 61%);
+    --chart-2: hsl(173, 58%, 39%);
+    --chart-3: hsl(197, 37%, 24%);
+    --chart-4: hsl(43, 74%, 66%);
+    --chart-5: hsl(27, 87%, 67%);
+    --radius: 0.5rem;
+    --sidebar-background: hsl(0, 0%, 98%);
+    --sidebar-foreground: hsl(240, 5.3%, 30%);
+    --sidebar-primary: hsl(0, 0%, 10%);
+    --sidebar-primary-foreground: hsl(0, 0%, 98%);
+    --sidebar-accent: hsl(0, 0%, 94%);
+    --sidebar-accent-foreground: hsl(0, 0%, 30%);
+    --sidebar-border: hsl(0, 0%, 91%);
+    --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+}
+
+.dark {
+    --background: hsl(222, 36%, 7%);
+    --foreground: hsl(210, 40%, 96%);
+    --card: hsl(222, 32%, 11%);
+    --card-foreground: hsl(210, 40%, 96%);
+    --popover: hsl(222, 32%, 11%);
+    --popover-foreground: hsl(210, 40%, 96%);
+    --primary: hsl(210, 40%, 98%);
+    --primary-foreground: hsl(222, 47%, 11%);
+    --secondary: hsl(217, 26%, 17%);
+    --secondary-foreground: hsl(210, 40%, 96%);
+    --muted: hsl(217, 26%, 16%);
+    --muted-foreground: hsl(215, 20%, 66%);
+    --accent: hsl(217, 26%, 18%);
+    --accent-foreground: hsl(210, 40%, 98%);
+    --destructive: hsl(0, 68%, 54%);
+    --destructive-foreground: hsl(0, 0%, 98%);
+    --border: hsl(217, 24%, 20%);
+    --input: hsl(217, 24%, 20%);
+    --ring: hsl(217, 91%, 62%);
+    --chart-1: hsl(220, 70%, 50%);
+    --chart-2: hsl(160, 60%, 45%);
+    --chart-3: hsl(30, 80%, 55%);
+    --chart-4: hsl(280, 65%, 60%);
+    --chart-5: hsl(340, 75%, 55%);
+    --sidebar-background: hsl(222, 36%, 8%);
+    --sidebar-foreground: hsl(210, 30%, 84%);
+    --sidebar-primary: hsl(210, 40%, 98%);
+    --sidebar-primary-foreground: hsl(222, 47%, 11%);
+    --sidebar-accent: hsl(217, 26%, 16%);
+    --sidebar-accent-foreground: hsl(210, 40%, 96%);
+    --sidebar-border: hsl(217, 24%, 18%);
+    --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    html {
+        scrollbar-gutter: stable;
+        background-color: #edf3ea;
+    }
+
+    html.dark {
+        color-scheme: dark;
+        background-color: #080b14;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* ==========================================================================
+   Corpo Ambient Canvas (Light & Dark Frosted Glass Backdrop)
+   ========================================================================== */
+.corpo-canvas {
+    background:
+        radial-gradient(circle at 12% 18%, #dde5fa 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, #ebf3e4 0%, transparent 48%),
+        radial-gradient(circle at 80% 88%, #f4f6ec 0%, transparent 50%),
+        linear-gradient(135deg, #e4e9f7 0%, #eef2f7 52%, #edf3ea 100%);
+}
+
+.dark .corpo-canvas {
+    background:
+        radial-gradient(circle at 12% 16%, rgba(37, 99, 235, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 88% 14%, rgba(78, 146, 166, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 76% 88%, rgba(240, 225, 74, 0.08) 0%, transparent 46%),
+        linear-gradient(135deg, #070a12 0%, #0b101d 52%, #0a1219 100%);
+}
+
+/* ==========================================================================
+   Corpo Global Dark Frosted-Glass Theme
+   (Unlayered so it cleanly overrides light glass utilities without !important)
+   ========================================================================== */
+
+/* Frosted Glass Surfaces */
+.dark .bg-white\/30 {
+    background-color: rgba(15, 23, 42, 0.32);
+}
+.dark .bg-white\/35 {
+    background-color: rgba(17, 24, 39, 0.56);
+    box-shadow:
+        0 10px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16);
+}
+.dark .bg-white\/45 {
+    background-color: rgba(15, 23, 42, 0.52);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.dark .bg-white\/50 {
+    background-color: rgba(15, 23, 42, 0.56);
+}
+.dark .bg-white\/55 {
+    background-color: rgba(17, 24, 39, 0.6);
+}
+.dark .bg-white\/60 {
+    background-color: rgba(17, 24, 39, 0.64);
+}
+.dark .bg-white\/65 {
+    background-color: rgba(17, 24, 39, 0.68);
+}
+.dark .bg-white\/70 {
+    background-color: rgba(19, 27, 46, 0.72);
+}
+.dark .bg-white\/75 {
+    background-color: rgba(20, 29, 48, 0.76);
+}
+.dark .bg-white\/80 {
+    background-color: rgba(22, 31, 52, 0.8);
+}
+.dark .bg-white\/85 {
+    background-color: rgba(18, 26, 44, 0.86);
+}
+.dark .bg-white\/90 {
+    background-color: rgba(15, 23, 42, 0.88);
+}
+.dark .bg-white\/92 {
+    background-color: rgba(13, 19, 34, 0.92);
+}
+.dark .bg-white\/95 {
+    background-color: rgba(20, 29, 48, 0.94);
+}
+.dark .bg-white {
+    background-color: rgba(22, 31, 52, 0.88);
+}
+
+/* Hover States for Glass Surfaces */
+.dark .hover\:bg-white:hover,
+.dark .hover\:bg-white\/95:hover,
+.dark .hover\:bg-white\/90:hover,
+.dark .hover\:bg-white\/80:hover,
+.dark .hover\:bg-white\/55:hover {
+    background-color: rgba(30, 41, 59, 0.92);
+}
+.dark .hover\:bg-neutral-100:hover,
+.dark .hover\:bg-neutral-100\/80:hover,
+.dark .hover\:bg-neutral-100\/75:hover,
+.dark .hover\:bg-neutral-200:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Neutral Chips, Dividers & Recessed Surfaces */
+.dark .bg-neutral-50,
+.dark .bg-neutral-50\/80,
+.dark .bg-neutral-100,
+.dark .bg-neutral-100\/80,
+.dark .bg-neutral-100\/75 {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+.dark .bg-neutral-200,
+.dark .bg-neutral-200\/80 {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+.dark .bg-neutral-900\/5 {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Crisp Glass Borders */
+.dark .border-white\/90,
+.dark .border-white\/85,
+.dark .border-white\/80,
+.dark .border-white\/75,
+.dark .border-white\/70,
+.dark .border-white\/60 {
+    border-color: rgba(255, 255, 255, 0.11);
+}
+.dark .border-neutral-100,
+.dark .border-neutral-200,
+.dark .border-neutral-200\/90,
+.dark .border-neutral-200\/80,
+.dark .border-neutral-200\/75,
+.dark .border-neutral-200\/70,
+.dark .border-neutral-200\/60,
+.dark .border-neutral-200\/50,
+.dark .border-neutral-300 {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+.dark .ring-white {
+    --tw-ring-color: #0f172a;
+}
+
+/* Typography Hierarchy */
+.dark .text-\[\#141416\] {
+    color: #f1f5f9;
+}
+.dark .text-\[\#30333B\],
+.dark .text-\[\#4D515E\] {
+    color: #cbd5e1;
+}
+.dark .text-\[\#646875\] {
+    color: #94a3b8;
+}
+.dark .hover\:text-\[\#141416\]:hover {
+    color: #ffffff;
+}
+.dark .placeholder\:text-\[\#646875\]::placeholder,
+.dark .placeholder\:text-neutral-400::placeholder {
+    color: #64748b;
+}
+
+/* Form Controls (Windows/Chrome Native Dark Support) */
+.dark select option {
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+
+/* Dark Cards & Smoked Floating Left Dock */
+.dark .bg-\[\#141416\] {
+    background-color: #1a243b;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.dark aside.bg-\[\#141416\] {
+    background-color: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.dark aside a.bg-white,
+.dark aside button.bg-white {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+/* Primary Pill CTAs & Active Nav/Filter Pills Flip to Crisp Light-on-Dark */
+.dark button.rounded-full.bg-\[\#141416\],
+.dark a.rounded-full.bg-\[\#141416\] {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border-color: transparent;
+}
+.dark button.rounded-full.bg-\[\#141416\]:hover,
+.dark a.rounded-full.bg-\[\#141416\]:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+.dark .hover\:bg-\[\#141416\]:hover {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+/* Semantic Status Badges (Soft Translucent Dark Glass) */
+.dark .bg-emerald-50,
+.dark .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.18);
+}
+.dark .text-emerald-700,
+.dark .text-emerald-800 {
+    color: #6ee7b7;
+}
+.dark .bg-blue-50,
+.dark .bg-blue-50\/80,
+.dark .bg-blue-100 {
+    background-color: rgba(59, 130, 246, 0.18);
+}
+.dark .text-blue-700,
+.dark .text-blue-800 {
+    color: #93c5fd;
+}
+.dark .bg-red-50,
+.dark .bg-red-100 {
+    background-color: rgba(239, 68, 68, 0.18);
+}
+.dark .text-red-600,
+.dark .text-red-700,
+.dark .text-red-800 {
+    color: #fca5a5;
+}
+.dark .bg-amber-50,
+.dark .bg-amber-100 {
+    background-color: rgba(245, 158, 11, 0.18);
+}
+.dark .text-amber-700,
+.dark .text-amber-800 {
+    color: #fcd34d;
+}
+
+/* Preserve High-Contrast Dark Ink Inside Yellow (#F0E14A) Cards, Pills & Highlights */
+.dark .bg-\[\#F0E14A\],
+.dark .bg-\[\#F0E14A\]\/70,
+.dark .bg-\[\#F0E14A\]\/65 {
+    color: #141416;
+}
+.dark .bg-\[\#F0E14A\] .text-\[\#141416\],
+.dark .bg-\[\#F0E14A\]\/70 .text-\[\#141416\],
+.dark .bg-\[\#F0E14A\]\/65 .text-\[\#141416\] {
+    color: #141416;
+}
+.dark .bg-\[\#F0E14A\] .text-\[\#141416\]\/75 {
+    color: rgba(20, 20, 22, 0.78);
+}
+.dark .bg-\[\#F0E14A\] .bg-\[\#141416\]\/10 {
+    background-color: rgba(20, 20, 22, 0.12);
+}
+
+/* Preserve Bright Paper Surface for Company Logos & Printable Official Letters */
+.dark .corpo-paper,
+.dark .corpo-logo-box {
+    background-color: #ffffff;
+    color: #141416;
+}
+.dark .corpo-paper .text-\[\#141416\] {
+    color: #141416;
+}
+.dark .corpo-paper .text-\[\#4D515E\],
+.dark .corpo-paper .text-\[\#646875\] {
+    color: #4d515e;
+}
+
+/* Hide scrollbars on touch-scrollable mobile pill strips */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
